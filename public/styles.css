@@ -127,15 +127,15 @@ body::-webkit-scrollbar {
     width: 50px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid transparent;
-    background: linear-gradient(135deg, #00ff88, #00ccff);
-    padding: 2px;
+    border: 2px solid #00ff88;
     transition: all 0.3s ease;
+    display: block;
 }
 
 .nav-logo-img:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+    border-color: #00ccff;
 }
 
 .nav-menu {
