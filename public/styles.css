@@ -122,6 +122,22 @@ body::-webkit-scrollbar {
     transition: all 0.3s ease;
 }
 
+.nav-logo-img {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid transparent;
+    background: linear-gradient(135deg, #00ff88, #00ccff);
+    padding: 2px;
+    transition: all 0.3s ease;
+}
+
+.nav-logo-img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
 .nav-menu {
     display: flex;
     list-style: none;
