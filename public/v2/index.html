@@ -84,18 +84,20 @@
     </dl>
   </div>
 
-  <div class="hero-card float" aria-hidden="true">
-    <div class="term">
-      <div class="term-bar"><i></i><i></i><i></i><span>bali0531@prod</span></div>
-      <pre><code><span class="c-dim">$</span> systemctl status nhnk
-<span class="c-ok">●</span> nhnk.service — Unofficial Neptun Client
-   Active: <span class="c-ok">active (running)</span>
-   Users:  54 institutions
-<span class="c-dim">$</span> deploy --check
-   ssl        <span class="c-ok">ok</span>
-   nginx      <span class="c-ok">ok</span>
-   failover   <span class="c-ok">armed</span>
-<span class="c-dim">$</span> <span class="cursor">_</span></code></pre>
+  <div class="hero-card">
+    <div class="term" id="term">
+      <div class="term-bar">
+        <i></i><i></i><i></i>
+        <span>bali0531@prod — bash</span>
+        <em class="term-hint">type <b>help</b></em>
+      </div>
+      <div class="term-body" id="termBody" tabindex="0" role="log" aria-label="Interactive terminal">
+        <div class="term-out" id="termOut"></div>
+        <div class="term-line term-input-line">
+          <span class="prompt" id="termPrompt"><span class="p-user">bali0531</span><span class="p-at">@</span><span class="p-host">prod</span><span class="p-path">:~$</span></span>
+          <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input">
+        </div>
+      </div>
     </div>
   </div>
 
@@ -386,6 +388,7 @@
   </div>
 </footer>
 
+<script src="terminal.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
