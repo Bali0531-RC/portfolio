@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bali0531 — Systems &amp; Software</title>
+<meta name="description" content="bali0531 — System Administrator and Software Developer from Hungary. Linux, Node.js, Python, Flutter. Projects, skills and contact.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:title" content="bali0531 — Systems &amp; Software">
+<meta property="og:description" content="System Administrator and Software Developer from Hungary. Selected work, skills and contact.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+
+<!-- drifting colour behind everything -->
+<div class="aurora" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="spotlight" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <img src="../profilepic.webp" alt="" width="34" height="34">
+    <span>bali0531</span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="nav-cta magnetic" href="#contact"><span>Get in touch</span></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <a href="#work">Work</a>
+  <a href="#about">About</a>
+  <a href="#stack">Stack</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<main id="main">
+
+<!-- ---------- hero ---------- -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow reveal"><span class="dot"></span> Hungary · available for work</p>
+
+    <h1 class="display reveal">
+      <span class="line">I build the</span>
+      <span class="line">boring parts that <em>hold</em></span>
+      <span class="line">everything <em>up</em>.</span>
+    </h1>
+
+    <p class="lede reveal">
+      System administrator and software developer. I spend my time on Linux boxes,
+      deployment scripts and the occasional mobile app that a few thousand students
+      rely on to check their grades.
+    </p>
+
+    <div class="hero-actions reveal">
+      <a href="#work" class="btn btn-primary magnetic"><span>See the work</span></a>
+      <a href="https://github.com/Bali0531-RC" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic">
+        <span>GitHub ↗</span>
+      </a>
+    </div>
+
+    <dl class="hero-stats reveal">
+      <div><dt>Years building</dt><dd data-count="3">0</dd></div>
+      <div><dt>Live projects</dt><dd data-count="8">0</dd></div>
+      <div><dt>Universities served</dt><dd data-count="54">0</dd></div>
+    </dl>
+  </div>
+
+  <div class="hero-card float" aria-hidden="true">
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>bali0531@prod</span></div>
+      <pre><code><span class="c-dim">$</span> systemctl status nhnk
+<span class="c-ok">●</span> nhnk.service — Unofficial Neptun Client
+   Active: <span class="c-ok">active (running)</span>
+   Users:  54 institutions
+<span class="c-dim">$</span> deploy --check
+   ssl        <span class="c-ok">ok</span>
+   nginx      <span class="c-ok">ok</span>
+   failover   <span class="c-ok">armed</span>
+<span class="c-dim">$</span> <span class="cursor">_</span></code></pre>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#work" aria-label="Scroll to work"><span></span></a>
+</section>
+
+<!-- ---------- marquee ---------- -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Linux</span><i>•</i><span>Nginx</span><i>•</i><span>Docker</span><i>•</i><span>Node.js</span><i>•</i>
+    <span>Python</span><i>•</i><span>Flutter</span><i>•</i><span>MySQL</span><i>•</i><span>Bash</span><i>•</i>
+    <span>Java</span><i>•</i><span>CI/CD</span><i>•</i><span>MongoDB</span><i>•</i><span>Express</span><i>•</i>
+    <span>Linux</span><i>•</i><span>Nginx</span><i>•</i><span>Docker</span><i>•</i><span>Node.js</span><i>•</i>
+    <span>Python</span><i>•</i><span>Flutter</span><i>•</i><span>MySQL</span><i>•</i><span>Bash</span><i>•</i>
+    <span>Java</span><i>•</i><span>CI/CD</span><i>•</i><span>MongoDB</span><i>•</i><span>Express</span><i>•</i>
+  </div>
+</div>
+
+<!-- ---------- work ---------- -->
+<section class="section" id="work">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <h2 class="sec-title">Selected work</h2>
+      <p class="sec-sub">Eight things that are actually running somewhere.</p>
+    </header>
+
+    <div class="bento">
+
+      <article class="card tilt span-2 reveal" data-accent="violet">
+        <div class="card-art art-terminal"><span>🖥️</span></div>
+        <div class="card-body">
+          <div class="card-top">
+            <h3>PlexInstaller</h3>
+            <span class="pill pill-gold">Featured</span>
+          </div>
+          <p>My most maintained project — a Linux installation script and website for PlexDevelopment products. Automated SSL, Nginx configuration, systemd service management and full runtime flow analysis.</p>
+          <ul class="tags"><li>Bash</li><li>Nginx</li><li>SSL/TLS</li><li>Systemd</li><li>Linux</li></ul>
+          <div class="card-links">
+            <a href="https://plexdev.live" target="_blank" rel="noopener noreferrer">Live ↗</a>
+            <a href="https://github.com/Bali0531-RC/plexinstaller" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card tilt span-2 reveal" data-accent="teal">
+        <div class="card-art art-neptun"><span>🎓</span></div>
+        <div class="card-body">
+          <div class="card-top">
+            <h3>NHNK</h3>
+            <span class="pill pill-green">On Google Play</span>
+          </div>
+          <p>An unofficial mobile client for Neptun, the study system every Hungarian university student is stuck with. 54 institutions with automatic server failover, stays signed in through 2FA, works offline, and adds the semester statistics the official site never had.</p>
+          <ul class="tags"><li>Flutter</li><li>Dart</li><li>Android</li><li>REST API</li></ul>
+          <div class="card-links">
+            <a href="https://nhnk.bali0531.hu" target="_blank" rel="noopener noreferrer">Try it in your browser ↗</a>
+            <a href="https://github.com/Bali0531-RC/NHNK" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card tilt reveal" data-accent="rose">
+        <div class="card-art art-lock"><span>🔐</span></div>
+        <div class="card-body">
+          <div class="card-top">
+            <h3>EncryptItVC</h3>
+            <span class="pill pill-red">WIP</span>
+          </div>
+          <p>Privacy-focused voice and text client-server application, built with encryption first. Still in development.</p>
+          <ul class="tags"><li>Privacy</li><li>Encryption</li><li>Client-Server</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/Bali0531-RC/EncryptItVC" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card tilt reveal" data-accent="blue">
+        <div class="card-art art-scale"><span>⚖️</span></div>
+        <div class="card-body">
+          <div class="card-top"><h3>PyLicense</h3></div>
+          <p>Python licensing system for secure license management and activation, with robust validation for software distribution.</p>
+          <ul class="tags"><li>Python</li><li>Licensing</li><li>Security</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/Bali0531-RC/PyLicense" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card tilt reveal" data-accent="amber">
+        <div class="card-art art-bolt"><span>⚡</span></div>
+        <div class="card-body">
+          <div class="card-top"><h3>ZapCodeAutoActivator</h3></div>
+          <p>Automation for mass activation of promotional codes across many ZapHosting accounts. Bulk redemption without the clicking.</p>
+          <ul class="tags"><li>Automation</li><li>Scripting</li><li>Multi-Account</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/Bali0531-RC/ZapCodeAutoActivator" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card tilt reveal" data-accent="violet">
+        <div class="card-art art-swirl"><span>🌀</span></div>
+        <div class="card-body">
+          <div class="card-top"><h3>Portfolio</h3></div>
+          <p>The site you are looking at. A small Node/Express static setup, tuned for accessibility and responsive performance.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>Node.js</li><li>Express</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/Bali0531-RC/portfolio" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card tilt reveal" data-accent="mono">
+        <div class="card-art art-ascii"><span>🧾</span></div>
+        <div class="card-body">
+          <div class="card-top"><h3>MP4 to ASCII Player</h3></div>
+          <p>Converts MP4 frames into ASCII art in the terminal in real time, with audio sync and palette tweaking for crisp retro playback.</p>
+          <ul class="tags"><li>Python</li><li>FFmpeg</li><li>Terminal</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/Bali0531-RC/mp4-to-ascii-player" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card tilt reveal" data-accent="green">
+        <div class="card-art art-box"><span>📦</span></div>
+        <div class="card-body">
+          <div class="card-top"><h3>PlexAddons</h3></div>
+          <p>Version management for PlexDevelopment addons — releases, metadata and update flows, so users hear about new versions.</p>
+          <ul class="tags"><li>Versioning</li><li>Automation</li><li>Node.js</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/Bali0531-RC/PlexAddons" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ---------- about ---------- -->
+<section class="section" id="about">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <h2 class="sec-title">About</h2>
+      <p class="sec-sub">Sysadmin half the time, developer the other half.</p>
+    </header>
+
+    <div class="about-grid">
+      <div class="glass about-main reveal">
+        <p>
+          I'm a system administrator and software developer from Hungary. I like efficient,
+          scalable things that make a real difference, and I care a lot about privacy and
+          security — most of what I build ends up reflecting that.
+        </p>
+        <p>
+          My work spans system administration on LEMP/LEMN stacks and development in Python,
+          Node.js, Java and lately Dart. I learn continuously because the alternative is
+          shipping the same thing forever.
+        </p>
+        <div class="about-tags">
+          <span>Full-Stack Developer</span>
+          <span>System Administrator</span>
+          <span>Continuous Learner</span>
+        </div>
+      </div>
+
+      <div class="glass about-photo reveal">
+        <img src="../profilepic.webp" alt="bali0531" width="96" height="96">
+        <h3>bali0531</h3>
+        <p>🇭🇺 Hungary</p>
+        <a class="btn btn-ghost small magnetic" href="https://github.com/Bali0531-RC" target="_blank" rel="noopener noreferrer"><span>Follow ↗</span></a>
+      </div>
+
+      <div class="glass about-note reveal">
+        <span class="note-k">Currently</span>
+        <p>Maintaining NHNK for 54 Hungarian universities, and keeping PlexInstaller alive.</p>
+      </div>
+
+      <div class="glass about-note reveal">
+        <span class="note-k">Open to</span>
+        <p>Sysadmin work, backend development, or anything that needs both.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- stack ---------- -->
+<section class="section" id="stack">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <h2 class="sec-title">Stack</h2>
+      <p class="sec-sub">What I reach for.</p>
+    </header>
+
+    <div class="stack-grid">
+      <div class="glass stack-col reveal">
+        <h3>Systems</h3>
+        <ul>
+          <li><i class="ic">🐧</i> Linux / Unix</li>
+          <li><i class="ic">🌐</i> Nginx &amp; Apache</li>
+          <li><i class="ic">🐳</i> Docker</li>
+          <li><i class="ic">🗄️</i> MySQL</li>
+          <li><i class="ic">☁️</i> Cloud services</li>
+        </ul>
+      </div>
+      <div class="glass stack-col reveal">
+        <h3>Languages</h3>
+        <ul>
+          <li><i class="ic">🐍</i> Python</li>
+          <li><i class="ic">🟩</i> Node.js</li>
+          <li><i class="ic">☕</i> Java</li>
+          <li><i class="ic">✨</i> JavaScript</li>
+          <li><i class="ic">🎯</i> Dart</li>
+        </ul>
+      </div>
+      <div class="glass stack-col reveal">
+        <h3>Tooling</h3>
+        <ul>
+          <li><i class="ic">🔀</i> Git &amp; GitHub</li>
+          <li><i class="ic">🚀</i> CI/CD</li>
+          <li><i class="ic">⚙️</i> Express.js</li>
+          <li><i class="ic">🍃</i> MongoDB</li>
+          <li><i class="ic">💻</i> Bash / Shell</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- contact ---------- -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <h2 class="sec-title">Get in touch</h2>
+      <p class="sec-sub">Tell me what you're building.</p>
+    </header>
+
+    <div class="contact-grid">
+      <div class="glass contact-side reveal">
+        <h3>Let's work together</h3>
+        <p>
+          Always interested in new opportunities. Whether you need a system administrator,
+          a developer, or someone who can bridge both, I'd like to hear from you.
+        </p>
+        <ul class="contact-list">
+          <li><span class="ic">📍</span> Hungary</li>
+          <li><span class="ic">🐙</span> <a href="https://github.com/Bali0531-RC" target="_blank" rel="noopener noreferrer">github.com/Bali0531-RC</a></li>
+          <li><span class="ic">✉️</span> Available on request</li>
+        </ul>
+      </div>
+
+      <form class="glass contact-form reveal" id="contactForm" novalidate>
+        <div class="hp">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+        <div class="row">
+          <div class="field">
+            <input type="text" id="name" name="name" placeholder=" " required>
+            <label for="name">Your name</label>
+          </div>
+          <div class="field">
+            <input type="email" id="email" name="email" placeholder=" " required>
+            <label for="email">Your email</label>
+          </div>
+        </div>
+        <div class="field">
+          <input type="text" id="subject" name="subject" placeholder=" " required>
+          <label for="subject">Subject</label>
+        </div>
+        <div class="field">
+          <textarea id="message" name="message" rows="5" placeholder=" " required></textarea>
+          <label for="message">Your message</label>
+        </div>
+        <button type="submit" class="btn btn-primary wide magnetic"><span>Send message</span></button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© <span id="year"></span> bali0531</span>
+    <a href="https://github.com/Bali0531-RC" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
