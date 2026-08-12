@@ -20,7 +20,7 @@
 
   const PROJECTS = {
     'plexinstaller': { desc: 'Linux install script + site for PlexDevelopment products.', url: 'https://plexdev.live', repo: 'https://github.com/Bali0531-RC/plexinstaller', tech: 'Bash, Nginx, SSL, systemd' },
-    'nhnk': { desc: 'Unofficial Neptun client. 54 universities, offline, on Google Play.', url: 'https://nhnk.bali0531.hu', repo: 'https://github.com/Bali0531-RC/NHNK', tech: 'Flutter, Dart, Android' },
+    'nhnk': { desc: 'Unofficial Neptun client. Works with 54 institutions, offline, on Google Play.', url: 'https://nhnk.bali0531.hu', repo: 'https://github.com/Bali0531-RC/NHNK', tech: 'Flutter, Dart, Android' },
     'encryptitvc': { desc: 'Privacy-first voice and text client-server app. WIP.', repo: 'https://github.com/Bali0531-RC/EncryptItVC', tech: 'Encryption, client-server' },
     'pylicense': { desc: 'Python licensing and activation system.', repo: 'https://github.com/Bali0531-RC/PyLicense', tech: 'Python, security' },
     'zapcode': { desc: 'Bulk promo code activation across ZapHosting accounts.', repo: 'https://github.com/Bali0531-RC/ZapCodeAutoActivator', tech: 'Automation, scripting' },
@@ -380,7 +380,8 @@
       line('NHNK — Nem Hivatalos Neptun Kliens', 'c-bold');
       line('Unofficial client for the study system used by Hungarian universities.', 'c-dim');
       blank();
-      line([{ t: '  institutions  ', c: 'c-accent' }, { t: '54' }]);
+      line([{ t: '  supported     ', c: 'c-accent' }, { t: '54 institutions' }]);
+      line([{ t: '  affiliation   ', c: 'c-accent' }, { t: 'none, independent project' }]);
       line([{ t: '  platform      ', c: 'c-accent' }, { t: 'Android (Flutter), plus a web demo' }]);
       line([{ t: '  offline       ', c: 'c-accent' }, { t: 'every screen cached' }]);
       blank();
