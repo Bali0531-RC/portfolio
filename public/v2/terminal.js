@@ -19,7 +19,7 @@
   /* ---------- virtual filesystem ---------- */
 
   const PROJECTS = {
-    'plexinstaller': { desc: 'Linux install script + site for PlexDevelopment products.', url: 'https://plexdev.live', repo: 'https://github.com/Bali0531-RC/plexinstaller', tech: 'Bash, Nginx, SSL, systemd' },
+    'plexinstaller': { desc: 'Linux install script + site for PlexDevelopment products.', url: 'https://plexdev.xyz', repo: 'https://github.com/Bali0531-RC/plexinstaller', tech: 'Bash, Nginx, SSL, systemd' },
     'nhnk': { desc: 'Unofficial Neptun client. Works with 54 institutions, offline, on Google Play.', url: 'https://nhnk.bali0531.hu', repo: 'https://github.com/Bali0531-RC/NHNK', tech: 'Flutter, Dart, Android' },
     'encryptitvc': { desc: 'Privacy-first voice and text client-server app. WIP.', repo: 'https://github.com/Bali0531-RC/EncryptItVC', tech: 'Encryption, client-server' },
     'pylicense': { desc: 'Python licensing and activation system.', repo: 'https://github.com/Bali0531-RC/PyLicense', tech: 'Python, security' },
