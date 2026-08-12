@@ -231,63 +231,72 @@
     },
 
     /* Real machine, minus anything that identifies it: no local IP, no disk
-       layout or mount paths, and versions rounded to the major.
-       Art and labels are kept narrow so nothing wraps in the hero card. */
+       layout or mount paths, and versions rounded to the major. */
     neofetch() {
       const art = [
-        '    .---------.',
-        '   :++==++===-  :+',
-        '  :*++=+++===-  .=',
-        '  -*++==+**+=:',
-        ' =*+++====----',
-        ' =*+++===-   ..',
-        '.+*+++=-=:  .=+=:',
-        ':+++===-=:  -***+',
-        ':++====-=.  .=+*.',
-        ' :+++++==-   .--.',
-        '  :++=====. :+++:',
-        '   .-======. =***',
-        '    .-======:.+**',
-        '      -==++++::.',
-        '       :=++=++*=',
-        '        .=+===+*',
-        '          ......',
+        '      .------------------.',
+        '     .+==================.',
+        '    :++===++==========-   :++-',
+        '   :*++====+++++======-   .==:',
+        '  -*+++=====+***++====:',
+        ' =*++++========-------:',
+        '=*+++++=====-        ...',
+        '.+*+++++=-===:     .=+++=:',
+        ':++++=====-==:     -*****+',
+        ':++========-=.     .=+**+.',
+        '.+==========-.        .',
+        ' :+++++++====-      .--==-.',
+        '  :++=========.    :+++++++:',
+        '   .-==========.   =*****+*+',
+        '    .-==========:  .+*****+:',
+        '      -======++++:::.  .--:',
+        '       :=====++++==+++****=.',
+        '        :====+++========++*-',
+        '         .===++==========++-',
+        '          ..................',
       ];
 
       const info = [
         ['bali0531', '@prod'],
-        ['────────', ''],
+        ['──────────', ''],
         ['os', 'CachyOS x86_64'],
         ['kernel', 'Linux 7.x'],
-        ['wm', 'KDE / Wayland'],
+        ['de / wm', 'KDE Plasma (Wayland)'],
         ['shell', 'fish'],
-        ['term', 'konsole'],
-        ['cpu', 'Core Ultra 9 285K'],
-        ['gpu', 'RTX 5070'],
-        ['ram', '32 GB'],
-        ['display', '3440x1440 @180Hz'],
-        ['pkgs', '~1.5k (pacman)'],
-        ['────────', ''],
-        ['langs', 'py, node, java, dart'],
+        ['terminal', 'konsole'],
+        ['packages', '~1.5k (pacman)'],
+        ['──────────', ''],
+        ['cpu', 'Intel Core Ultra 9 285K'],
+        ['gpu', 'Palit RTX 5070 Infinity'],
+        ['board', 'ASUS ROG Strix Z890-F'],
+        ['memory', '32 GB DDR5-8200 C38 (OC)'],
+        ['storage', '1 TB NVMe (T710)'],
+        ['cooling', 'Arctic LF III Pro 360'],
+        ['psu', 'Lian Li EDGE 850W Pt'],
+        ['case', 'DeepCool CG530'],
+        ['display', '3440x1440 @180Hz 34"'],
+        ['keyboard', 'Keychron J5 HE'],
+        ['──────────', ''],
+        ['languages', 'python, node, java, dart'],
         ['shipped', '8 projects'],
         ['coffee', 'critically low'],
       ];
 
       const rows = Math.max(art.length, info.length);
       for (let i = 0; i < rows; i++) {
-        const seg = [{ t: (art[i] || '').padEnd(19), c: 'c-violet' }];
+        const seg = [{ t: (art[i] || '').padEnd(31), c: 'c-violet' }];
         const row = info[i];
         if (row) {
           if (i === 0) seg.push({ t: row[0], c: 'c-ok' }, { t: row[1], c: 'c-dim' });
           else if (!row[1]) seg.push({ t: row[0], c: 'c-dim' });
-          else seg.push({ t: row[0].padEnd(9), c: 'c-accent' }, { t: row[1] });
+          else seg.push({ t: row[0].padEnd(10), c: 'c-accent' }, { t: row[1] });
         }
         line(seg);
       }
 
       // the colour strip real neofetch prints at the bottom
       const swatch = ['c-err', 'c-ok', 'c-warn', 'c-accent', 'c-violet', 'c-dim'];
-      line([{ t: ' '.repeat(19), c: null }, ...swatch.map((c) => ({ t: '██', c }))]);
+      line([{ t: ' '.repeat(31), c: null }, ...swatch.map((c) => ({ t: '███', c }))]);
     },
 
     /* ---------- undocumented ---------- */
@@ -419,6 +428,9 @@
   commands.dir = commands.ls;
   commands.man = commands.help;
   commands['?'] = commands.help;
+  commands.specs = commands.neofetch;
+  commands.rig = commands.neofetch;
+  commands.fastfetch = commands.neofetch;
 
   const ANSWERS = { '42': 'The answer to life, the universe, and everything.' };
 
@@ -445,14 +457,30 @@
     line("Type 'help' for the list.", 'c-dim');
   }
 
+  /* The live prompt is made of coloured child spans; the echoed one has to be
+     built the same way or scrollback ends up flat grey. */
+  function promptEl(path) {
+    const wrap = document.createElement('span');
+    wrap.className = 'prompt';
+    const parts = [
+      ['p-user', 'bali0531'],
+      ['p-at', '@'],
+      ['p-host', 'prod'],
+      ['p-path', ':' + path + '$ '],
+    ];
+    parts.forEach(([cls, text]) => {
+      const s = document.createElement('span');
+      s.className = cls;
+      s.textContent = text;
+      wrap.appendChild(s);
+    });
+    return wrap;
+  }
+
   function submit(text) {
-    // echo the command back on its own prompt line
     const div = document.createElement('div');
     div.className = 'term-line';
-    const p = document.createElement('span');
-    p.className = 'prompt';
-    p.textContent = 'bali0531@prod:' + cwd + '$ ';
-    div.appendChild(p);
+    div.appendChild(promptEl(cwd));
     div.appendChild(document.createTextNode(text));
     out.appendChild(div);
 
