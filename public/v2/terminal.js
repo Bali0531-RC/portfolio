@@ -19,14 +19,14 @@
   /* ---------- virtual filesystem ---------- */
 
   const PROJECTS = {
-    'plexinstaller': { desc: 'Linux install script + site for PlexDevelopment products.', url: 'https://plexdev.xyz', repo: 'https://github.com/Bali0531-RC/plexinstaller', tech: 'Bash, Nginx, SSL, systemd' },
-    'nhnk': { desc: 'Unofficial Neptun client. Works with 54 institutions, offline, on Google Play.', url: 'https://nhnk.bali0531.hu', repo: 'https://github.com/Bali0531-RC/NHNK', tech: 'Flutter, Dart, Android' },
+    'nhnk': { desc: 'Unofficial Neptun client. Works with 54 institutions, offline, on Google Play.', url: 'https://nhnk.hu', repo: 'https://github.com/Bali0531-RC/NHNK', tech: 'Flutter, Dart, Android' },
+    'plexinstaller': { desc: 'Install script for PlexDevelopment products. On hold, the studio closed.', url: 'https://plexdev.xyz', repo: 'https://github.com/Bali0531-RC/plexinstaller', tech: 'Bash, Nginx, SSL, systemd' },
     'encryptitvc': { desc: 'Privacy-first voice and text client-server app. WIP.', repo: 'https://github.com/Bali0531-RC/EncryptItVC', tech: 'Encryption, client-server' },
     'pylicense': { desc: 'Python licensing and activation system.', repo: 'https://github.com/Bali0531-RC/PyLicense', tech: 'Python, security' },
-    'zapcode': { desc: 'Bulk promo code activation across ZapHosting accounts.', repo: 'https://github.com/Bali0531-RC/ZapCodeAutoActivator', tech: 'Automation, scripting' },
+    'skullcandy-hq': { desc: 'Skullcandy HQ app on Linux via Wine and Lutris.', repo: 'https://github.com/Bali0531-RC/skullcandy-hq-linux', tech: 'Python, Wine' },
     'portfolio': { desc: 'This site.', repo: 'https://github.com/Bali0531-RC/portfolio', tech: 'HTML, CSS, Node, Express' },
     'ascii-player': { desc: 'Plays MP4 as ASCII art in the terminal, with audio sync.', repo: 'https://github.com/Bali0531-RC/mp4-to-ascii-player', tech: 'Python, FFmpeg' },
-    'plexaddons': { desc: 'Version management for PlexDevelopment addons.', repo: 'https://github.com/Bali0531-RC/PlexAddons', tech: 'Node.js, versioning' },
+    'plexaddons': { desc: 'Version management for PlexDevelopment addons. Paused, the studio closed.', repo: 'https://github.com/Bali0531-RC/Plexdev-Addons', tech: 'Python, SaaS, versioning' },
   };
 
   const FS = {
@@ -385,7 +385,7 @@
       line([{ t: '  platform      ', c: 'c-accent' }, { t: 'Android (Flutter), plus a web demo' }]);
       line([{ t: '  offline       ', c: 'c-accent' }, { t: 'every screen cached' }]);
       blank();
-      linkLine('  try it  ', 'https://nhnk.bali0531.hu');
+      linkLine('  try it  ', 'https://nhnk.hu');
     },
 
     vim() {
@@ -402,7 +402,7 @@
     },
 
     ping(args) {
-      const host = args[0] || 'nhnk.bali0531.hu';
+      const host = args[0] || 'nhnk.hu';
       line('PING ' + host + ' 56 data bytes');
       for (let i = 0; i < 3; i++) {
         line('64 bytes from ' + host + ': icmp_seq=' + i + ' ttl=64 time=' + (Math.random() * 20 + 4).toFixed(1) + ' ms');

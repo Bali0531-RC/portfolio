@@ -139,6 +139,46 @@
     }, { passive: true });
   }
 
+  /* ---------- live GitHub feed ---------- */
+  const feedEl = document.getElementById('feed');
+  const feedSec = document.getElementById('activity');
+  if (feedEl && feedSec) {
+    const KEY = 'gh-feed-v1';
+    const render = (repos) => {
+      const rows = repos
+        .filter((r) => !r.fork && !r.archived && r.name !== 'Bali0531-RC' && r.name !== 'portfolio')
+        .slice(0, 6);
+      if (!rows.length) return;
+      const ago = (iso) => {
+        const d = Math.max(0, Math.round((Date.now() - new Date(iso)) / 864e5));
+        return d === 0 ? 'today' : d === 1 ? 'yesterday' : d < 60 ? d + ' days ago' : Math.round(d / 30) + ' months ago';
+      };
+      feedEl.textContent = '';
+      rows.forEach((r) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        const t = document.createElement('strong'); t.textContent = r.name;
+        const d = document.createElement('span'); d.textContent = r.description || 'No description yet.';
+        const m = document.createElement('small');
+        m.textContent = [r.language, r.stargazers_count ? '★ ' + r.stargazers_count : '', 'pushed ' + ago(r.pushed_at)].filter(Boolean).join(' · ');
+        a.append(t, d, m); li.append(a); feedEl.append(li);
+      });
+      feedSec.hidden = false;
+      feedSec.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+    };
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+      if (cached && Date.now() - cached.t < 36e5) render(cached.d);
+      else throw 0;
+    } catch {
+      fetch('https://api.github.com/users/Bali0531-RC/repos?sort=pushed&per_page=20')
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((d) => { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d })); render(d); })
+        .catch(() => {});
+    }
+  }
+
   /* ---------- contact form ---------- */
   const form = document.getElementById('contactForm');
   const status = document.getElementById('formStatus');

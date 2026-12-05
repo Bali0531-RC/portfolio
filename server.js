@@ -34,8 +34,10 @@ const contactLimiter = rateLimit({
     message: { success: false, error: 'Too many requests. Please try again later.' }
 });
 
-// Serve static files from the public directory
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', etag: true }));
+// v2 is the live site: its files are served from the root (v1 files are no longer routed).
+const v2Dir = path.join(__dirname, 'public', 'v2');
+app.use(express.static(v2Dir, { maxAge: '1h', etag: true }));
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', etag: true, index: false }));
 
 // Create a single Discord client instance
 let discordClient = null;
@@ -157,7 +159,7 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
 
 // Route for the main page
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+    res.sendFile(path.join(v2Dir, 'index.html'));
 });
 
 // 404 handler
