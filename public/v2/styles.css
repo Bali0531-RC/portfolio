@@ -459,6 +459,13 @@ img { max-width: 100%; display: block; }
 }
 .stack-col li:hover { transform: translateX(6px); border-color: var(--line); color: var(--ink); background: rgba(255,255,255,.06); }
 .ic { font-style: normal; font-size: 1.05rem; }
+/* Light chip so dark logos (Linux, GitHub, Express, Bash) stay visible on the dark glass. */
+.stack-col .ic {
+  display: inline-grid; place-items: center; flex: none;
+  width: 30px; height: 30px; border-radius: 8px;
+  background: rgba(255, 255, 255, .92);
+}
+.stack-col .ic img { width: 20px; height: 20px; display: block; }
 
 /* ---------- contact ---------- */
 
